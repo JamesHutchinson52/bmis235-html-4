@@ -1,90 +1,165 @@
 /* =====================================================================
-   styles.css  ·  THE BIG THREE  (Verdana · court green · tennis-ball yellow)
-   ---------------------------------------------------------------------
-   This one file is your brand guide. Every page that links to it gets
-   the same font, the same colors and the same spacing.
-   Change a color here once, and every page changes.
-
-   Use the same font and colors you picked for your Excel menu images,
-   so the menu and the pages look like one brand.
+   styles.css  ·  MACRO GRAPH TRAINER
+   One stylesheet shared by every page on the site.
    ===================================================================== */
+
+:root {
+    --navy: #1d3557;
+    --blue: #2f6fb0;
+    --red: #c8553d;
+    --green: #2a9d5c;
+    --ink: #1f2430;
+    --muted: #5d6675;
+    --paper: #f6f7fb;
+    --card: #ffffff;
+    --line: #d9dde6;
+}
+
+* { box-sizing: border-box; }
 
 body {
     font-family: Verdana, Geneva, sans-serif;
-    background-color: #f7f7f2;
-    color: #222222;
+    background-color: var(--paper);
+    color: var(--ink);
     margin: 0;
-    padding: 0 20px 40px 20px;
+    line-height: 1.6;
 }
 
-/* the menu at the top of every page */
+/* ---------- menu ---------- */
 nav {
-    background-color: #1f5f3a;
-    padding: 14px;
-    text-align: center;
+    background-color: var(--navy);
+    padding: 14px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
 }
-
-/* every image inside the menu is forced to the same height.
-   If your images still look different sizes, their WIDTHS are
-   different: go back to Excel and make every cell the same size. */
-nav img {
-    height: 50px;
-    margin: 4px;
-    vertical-align: middle;
-}
-
-/* no underline or border around the image links */
 nav a {
+    color: #ffffff;
     text-decoration: none;
-}
-
-h1 {
-    color: #1f5f3a;
-    text-align: center;
-    font-size: 40px;
-}
-
-p {
-    max-width: 600px;
-    margin: 20px auto;
-    font-size: 18px;
-    line-height: 1.5;
-}
-
-footer {
-    text-align: center;
-    font-size: 14px;
-    color: #777777;
-    margin-top: 40px;
-}
-
-/* STYLE 1: rounded corners on the menu buttons, and they lift slightly on hover */
-nav img {
-    border-radius: 8px;
-    transition: transform 0.15s;
-}
-
-nav a:hover img {
-    transform: translateY(-3px);
-}
-
-/* STYLE 2: links in the text are court green, and get a tennis-ball yellow highlight on hover */
-p a {
-    color: #1f5f3a;
+    padding: 8px 16px;
+    border-radius: 6px;
     font-weight: bold;
 }
+nav a:hover, nav a.current { background-color: var(--blue); }
 
-p a:hover {
-    background-color: #d9f24a;
-    color: #123b24;
+main {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 24px 20px 48px;
 }
 
-/* STYLE 3: section headings (h2) in court green with a tennis-ball yellow underline */
-h2 {
-    color: #1f5f3a;
-    max-width: 600px;
-    margin: 36px auto 10px auto;
-    padding-bottom: 6px;
-    border-bottom: 4px solid #d9f24a;
-    font-size: 24px;
+h1 { color: var(--navy); margin-bottom: 8px; }
+h2 { color: var(--navy); border-bottom: 2px solid var(--line); padding-bottom: 6px; margin-top: 40px; }
+.lead { color: var(--muted); margin-top: 0; }
+
+/* ---------- home page ---------- */
+.problem {
+    background: var(--card);
+    border-left: 6px solid var(--red);
+    border-radius: 8px;
+    padding: 18px 22px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
 }
+.problem dl { margin: 0; }
+.problem dt { font-weight: bold; color: var(--red); margin-top: 10px; }
+.problem dt:first-child { margin-top: 0; }
+.problem dd { margin: 2px 0 0 0; }
+
+.tools {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+}
+.tool-card {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px;
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+.tool-card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,0.1); }
+.tool-card h3 { margin: 0 0 6px; color: var(--blue); }
+.tool-card p { margin: 0; color: var(--muted); }
+
+.fill-in {
+    background: #fff8e1;
+    border: 1px dashed #d4a017;
+    border-radius: 6px;
+    padding: 2px 6px;
+}
+
+/* ---------- shared tool pieces ---------- */
+.panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 18px;
+}
+.scenario {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: var(--navy);
+}
+.controls { display: flex; flex-wrap: wrap; gap: 18px; margin: 14px 0; }
+.controls fieldset { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; }
+.controls legend { font-weight: bold; font-size: 0.9em; color: var(--muted); }
+.controls label { margin-right: 12px; cursor: pointer; }
+
+button {
+    font-family: inherit;
+    font-size: 1em;
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 18px;
+    cursor: pointer;
+}
+button:hover { background: var(--navy); }
+button:disabled { background: #9aa4b5; cursor: default; }
+button.secondary { background: #e7ebf3; color: var(--ink); }
+button.secondary:hover { background: var(--line); }
+
+.feedback { margin-top: 14px; padding: 12px 16px; border-radius: 8px; display: none; }
+.feedback.right { display: block; background: #e6f5ec; border-left: 5px solid var(--green); }
+.feedback.wrong { display: block; background: #fbeae6; border-left: 5px solid var(--red); }
+
+.score { float: right; color: var(--muted); font-weight: bold; }
+
+svg.graph { width: 100%; max-width: 440px; height: auto; display: block; margin: 10px auto; }
+svg.graph text { font-family: Verdana, Geneva, sans-serif; }
+
+.layout { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+@media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+
+.options button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin: 8px 0;
+    background: #eef2f9;
+    color: var(--ink);
+    border: 2px solid transparent;
+}
+.options button:hover:not(:disabled) { border-color: var(--blue); background: #eef2f9; }
+.options button.correct { background: #e6f5ec; border-color: var(--green); }
+.options button.incorrect { background: #fbeae6; border-color: var(--red); }
+
+.tag {
+    display: inline-block;
+    font-size: 0.8em;
+    background: #e7ebf3;
+    color: var(--muted);
+    border-radius: 4px;
+    padding: 2px 8px;
+    margin-bottom: 8px;
+}
+
+.note { font-size: 0.85em; color: var(--muted); }
+
+footer { text-align: center; color: var(--muted); font-size: 0.85em; padding: 20px; }

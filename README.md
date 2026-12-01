@@ -1,15 +1,37 @@
-# BMIS 235 · HTML-3 · Links + CSS: Your Own Site
+# BMIS 235 · HTML-4 · Your Site, Your Path
 
 **Name:** James Hutchinson
 **GU username:** jhutchinson
+**Path:** Path 2 · Full build
 
-My live page: https://jameshutchinson52.github.io/bmis235-html-3/
+Live site (Cloudflare): `[paste your Cloudflare URL here]`
 
-Instructions: https://gu-27.github.io/html-module/html-3.html
+Instructions: https://gu-27.github.io/html-module/html-4.html
+
+## The problem
+
+- **The problem:** Macroeconomic graphs.
+- **How I know it's real:** I have gotten low C's on all my tests.
+- **What "fixed" looks like:** Getting an A on my final.
 
 ## What's in this folder
 
-- `index.html` — home page: the Big Three of men's tennis
-- `nadal.html`, `djokovic.html`, `federer.html` — one page per player
-- `styles.css` — the site's brand: Verdana, court green and tennis-ball yellow
-- `img/` — the four menu button images
+- `index.html`: home page with the problem at the top, tool links in the middle and "Did it work?" at the bottom
+- `ad-as-lab.html`: **AD–AS Shift Lab**. Read an event, predict which curve shifts (AD, SRAS or LRAS) and which way, then watch the graph animate and see what happens to the price level and real GDP.
+- `graph-quiz.html`: **Macro Graph Quiz**. 12 scenario questions across the money market, loanable funds, foreign exchange, AD–AS and the Phillips curve. Each answer draws its graph, and the end screen lists which graphs to review.
+- `styles.css`: shared styles for every page
+
+## Deploying with Cloudflare
+
+1. Log in to the Cloudflare dashboard and go to **Workers & Pages → Create → Pages → Connect to Git**.
+2. Pick the `bmis235-html-4` repo.
+3. Framework preset: **None**. Build command: leave blank. Build output directory: `/`.
+4. Click **Save and Deploy**. Every push to `main` will redeploy automatically.
+
+## Checking the tools against class material
+
+Every scenario and explanation needs to be checked against my class notes and textbook, especially the loanable funds deficit question, because textbooks draw that one two different ways.
+
+## How AI helped
+
+I wrote the problem statement myself. Claude helped with the "how": it built the two tools, the page layout and the styles from that problem statement.

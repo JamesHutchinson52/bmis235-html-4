@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<!--
+  Author: James Hutchinson
+  GU username: jhutchinson
+  Course: BMIS 235 - HTML-4 (Path 2: Full build)
+  Tool 1: AD-AS Shift Lab
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="James Hutchinson">
+<title>AD–AS Shift Lab · Macro Graph Trainer</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="ad-as-lab.html" class="current">AD–AS Shift Lab</a>
+    <a href="graph-quiz.html">Macro Graph Quiz</a>
+</nav>
+
+<main>
+<h1>AD–AS Shift Lab</h1>
+<p class="lead">Read the event. Decide which curve shifts and which way. Then check, and watch the graph move.</p>
+
+<div class="panel">
+    <span class="score" id="score">Score: 0 / 0</span>
+    <span class="tag" id="counter">Scenario 1</span>
+    <p class="scenario" id="scenario"></p>
+
+    <div class="layout">
+        <div>
+            <div class="controls">
+                <fieldset>
+                    <legend>Which curve shifts?</legend>
+                    <label><input type="radio" name="curve" value="AD"> AD</label>
+                    <label><input type="radio" name="curve" value="SRAS"> SRAS</label>
+                    <label><input type="radio" name="curve" value="LRAS"> LRAS</label>
+                </fieldset>
+                <fieldset>
+                    <legend>Which way?</legend>
+                    <label><input type="radio" name="dir" value="right"> Right (increase)</label>
+                    <label><input type="radio" name="dir" value="left"> Left (decrease)</label>
+                </fieldset>
+            </div>
+            <button id="check">Check my answer</button>
+            <button id="next" class="secondary">Next scenario</button>
+            <div class="feedback" id="feedback"></div>
+        </div>
+
+        <svg class="graph" id="graph" viewBox="0 0 420 340" role="img" aria-label="Aggregate demand and aggregate supply graph"></svg>
+    </div>
+</div>
+
+<div class="panel">
+    <h3 style="margin-top:0">How to read the result</h3>
+    <ul>
+        <li><strong>AD shifts right:</strong> price level up, real GDP up (demand-pull inflation).</li>
+        <li><strong>AD shifts left:</strong> price level down, real GDP down (recession).</li>
+        <li><strong>SRAS shifts left:</strong> price level up, real GDP down (stagflation).</li>
+        <li><strong>SRAS shifts right:</strong> price level down, real GDP up.</li>
+        <li><strong>LRAS shifts right:</strong> the economy's full-employment output grows (long-run growth).</li>
+    </ul>
+    <p class="note">Dashed lines are the curves before the event. Solid lines are after. Y<sub>f</sub> is full-employment output, where LRAS sits.</p>
+</div>
+</main>
+
+<footer>James Hutchinson · BMIS 235 · HTML-4</footer>
+
+<script>
+// ---------- the scenarios ----------
+// curve: which curve shifts. dir: "right" or "left".
+// why: the explanation shown after the student answers.
+const scenarios = [
+    { text: "Consumer confidence jumps and households spend more.", curve: "AD", dir: "right",
+      why: "Consumption (C) is part of AD = C + I + G + (X − M). More consumer spending shifts AD right." },
+    { text: "Congress increases government spending on highways.", curve: "AD", dir: "right",
+      why: "Government spending (G) is a component of AD, so AD shifts right. This is expansionary fiscal policy." },
+    { text: "Congress raises personal income taxes.", curve: "AD", dir: "left",
+      why: "Higher taxes cut disposable income, so consumption falls and AD shifts left. This is contractionary fiscal policy." },
+    { text: "The Fed buys government bonds on the open market.", curve: "AD", dir: "right",
+      why: "Buying bonds increases the money supply and lowers interest rates. Lower rates raise investment (I) and consumption, so AD shifts right." },
+    { text: "The Fed raises interest rates to fight inflation.", curve: "AD", dir: "left",
+      why: "Higher interest rates make borrowing more expensive, so investment and interest-sensitive consumption fall. AD shifts left." },
+    { text: "A recession in Europe means Europeans buy fewer U.S. goods.", curve: "AD", dir: "left",
+      why: "U.S. exports (X) fall, so net exports fall and AD shifts left." },
+    { text: "Businesses become optimistic and buy more new equipment.", curve: "AD", dir: "right",
+      why: "Business investment (I) is part of AD, so AD shifts right." },
+    { text: "The price of oil, a key input, spikes worldwide.", curve: "SRAS", dir: "left",
+      why: "Higher input costs make production more expensive at every price level, so SRAS shifts left. Price level rises while real GDP falls: stagflation." },
+    { text: "Nominal wages fall across the economy.", curve: "SRAS", dir: "right",
+      why: "Wages are a production cost. Lower costs shift SRAS right: price level falls, real GDP rises. This is how an economy self-corrects from a recession in the long run." },
+    { text: "Workers and firms start expecting higher inflation.", curve: "SRAS", dir: "left",
+      why: "Workers demand higher nominal wages to keep up with expected prices, which raises costs. SRAS shifts left." },
+    { text: "The government gives firms a subsidy for every unit they produce.", curve: "SRAS", dir: "right",
+      why: "A per-unit subsidy lowers the cost of production, so SRAS shifts right." },
+    { text: "A wave of immigration increases the size of the labor force.", curve: "LRAS", dir: "right",
+      why: "More workers raise the economy's productive capacity, so LRAS shifts right (and SRAS shifts right with it). Full-employment output grows." },
+    { text: "A new technology makes workers more productive in every industry.", curve: "LRAS", dir: "right",
+      why: "Higher productivity raises potential output, so LRAS shifts right. SRAS shifts right too, because production costs fall." },
+    { text: "A natural disaster permanently destroys a large share of the country's factories.", curve: "LRAS", dir: "left",
+      why: "Losing physical capital lowers the economy's productive capacity, so LRAS shifts left (and SRAS shifts left with it)." }
+];
+
+// ---------- graph geometry ----------
+// AD runs from top-left to bottom-right, SRAS from bottom-left to top-right.
+// Each curve is shifted horizontally by an offset (positive = right).
+const X0 = 60, Y0 = 290;          // origin of the axes
+const W = 300, H = 240;           // axis lengths
+const SHIFT = 45;                 // how far a curve moves
+const BASE_X = X0 + 150;          // where curves cross at the start (= LRAS)
+const SLOPE = 0.75;               // steepness of AD and SRAS
+const svg = document.getElementById("graph");
+
+// equilibrium where AD and SRAS cross
+function equilibrium(ad, sras) {
+    // AD:   y = Ymid + SLOPE*(x - BASE_X - ad)    (y grows downward on screen)
+    // SRAS: y = Ymid - SLOPE*(x - BASE_X - sras)
+    const x = BASE_X + (ad + sras) / 2;
+    const y = (Y0 - H / 2) + SLOPE * (sras - ad) / 2;
+    return { x, y };
+}
+
+function line(x1, y1, x2, y2, color, dashed, width) {
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${width || 3}" ${dashed ? 'stroke-dasharray="6 5" opacity="0.55"' : ''}/>`;
+}
+function label(x, y, text, color, anchor) {
+    return `<text x="${x}" y="${y}" fill="${color}" font-size="13" font-weight="bold" text-anchor="${anchor || 'start'}">${text}</text>`;
+}
+
+function adLine(off, dashed, name) {
+    const mid = Y0 - H / 2, half = 110;
+    const x1 = BASE_X + off - half, x2 = BASE_X + off + half;
+    return line(x1, mid - SLOPE * half, x2, mid + SLOPE * half, "#2f6fb0", dashed)
+         + label(x2 + 2, mid + SLOPE * half + 4, name, "#2f6fb0");
+}
+function srasLine(off, dashed, name) {
+    const mid = Y0 - H / 2, half = 110;
+    const x1 = BASE_X + off - half, x2 = BASE_X + off + half;
+    return line(x1, mid + SLOPE * half, x2, mid - SLOPE * half, "#c8553d", dashed)
+         + label(x2 + 2, mid - SLOPE * half - 2, name, "#c8553d");
+}
+function lrasLine(off, dashed, name) {
+    const x = BASE_X + off;
+    return line(x, Y0 - H + 5, x, Y0, "#2a9d5c", dashed)
+         + label(x, Y0 - H - 2, name, "#2a9d5c", "middle");
+}
+
+// draw the graph. start = offsets before, now = offsets right now, showOld = draw dashed originals
+function draw(start, now, showOld, shifted) {
+    let s = "";
+    // axes
+    s += line(X0, Y0 - H - 20, X0, Y0, "#1f2430", false, 2);
+    s += line(X0, Y0, X0 + W + 20, Y0, "#1f2430", false, 2);
+    s += `<text x="${X0 - 10}" y="${Y0 - H - 28}" font-size="12" fill="#1f2430">Price level</text>`;
+    s += `<text x="${X0 + W + 20}" y="${Y0 + 30}" font-size="12" fill="#1f2430" text-anchor="end">Real GDP</text>`;
+
+    // old curves (dashed)
+    if (showOld) {
+        if (shifted === "AD") s += adLine(start.ad, true, "");
+        if (shifted === "SRAS" || shifted === "LRAS") s += srasLine(start.sras, true, "");
+        if (shifted === "LRAS") s += lrasLine(start.lras, true, "");
+    }
+
+    // current curves
+    const adName = (showOld && shifted === "AD") ? "AD₂" : "AD";
+    const srName = (showOld && (shifted === "SRAS" || shifted === "LRAS")) ? "SRAS₂" : "SRAS";
+    const lrName = (showOld && shifted === "LRAS") ? "LRAS₂" : "LRAS";
+    s += lrasLine(now.lras, false, lrName);
+    s += adLine(now.ad, false, adName);
+    s += srasLine(now.sras, false, srName);
+
+    // equilibrium points and guide lines
+    const e1 = equilibrium(start.ad, start.sras);
+    const e2 = equilibrium(now.ad, now.sras);
+    const guides = (e, tag) =>
+        `<line x1="${X0}" y1="${e.y}" x2="${e.x}" y2="${e.y}" stroke="#5d6675" stroke-dasharray="3 4"/>` +
+        `<line x1="${e.x}" y1="${e.y}" x2="${e.x}" y2="${Y0}" stroke="#5d6675" stroke-dasharray="3 4"/>` +
+        `<text x="${X0 - 6}" y="${e.y + 4}" font-size="11" text-anchor="end" fill="#5d6675">P${tag}</text>` +
+        `<text x="${e.x}" y="${Y0 + 15}" font-size="11" text-anchor="middle" fill="#5d6675">Y${tag}</text>` +
+        `<circle cx="${e.x}" cy="${e.y}" r="5" fill="#1f2430"/>`;
+    if (showOld && (Math.abs(e1.x - e2.x) > 1 || Math.abs(e1.y - e2.y) > 1)) {
+        s += guides(e1, "₁") + guides(e2, "₂");
+    } else {
+        s += guides(e2, "₁");
+    }
+    // full employment label under LRAS
+    s += `<text x="${BASE_X + now.lras}" y="${Y0 + 30}" font-size="11" text-anchor="middle" fill="#2a9d5c">Y<tspan font-size="9" dy="3">f</tspan></text>`;
+    svg.innerHTML = s;
+}
+
+// ---------- quiz logic ----------
+let order = [], idx = 0, right = 0, tried = 0, answered = false;
+const base = { ad: 0, sras: 0, lras: 0 };
+
+function shuffle(a) {
+    for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+}
+
+function loadScenario() {
+    if (idx >= order.length) { order = shuffle([...scenarios.keys()]); idx = 0; }
+    const sc = scenarios[order[idx]];
+    document.getElementById("scenario").textContent = sc.text;
+    document.getElementById("counter").textContent = "Scenario " + (tried + 1);
+    document.querySelectorAll("input[type=radio]").forEach(r => { r.checked = false; r.disabled = false; });
+    const fb = document.getElementById("feedback");
+    fb.className = "feedback"; fb.innerHTML = "";
+    document.getElementById("check").disabled = false;
+    answered = false;
+    draw(base, base, false, null);
+}
+
+function animateShift(sc) {
+    const amount = sc.dir === "right" ? SHIFT : -SHIFT;
+    const target = { ...base };
+    if (sc.curve === "AD") target.ad = amount;
+    if (sc.curve === "SRAS") target.sras = amount;
+    if (sc.curve === "LRAS") { target.lras = amount; target.sras = amount; }
+    const t0 = performance.now(), dur = 900;
+    function step(t) {
+        const p = Math.min(1, (t - t0) / dur);
+        const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;  // ease in-out
+        const now = {
+            ad: base.ad + (target.ad - base.ad) * e,
+            sras: base.sras + (target.sras - base.sras) * e,
+            lras: base.lras + (target.lras - base.lras) * e
+        };
+        draw(base, now, true, sc.curve);
+        if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+}
+
+function outcome(sc) {
+    const up = "<strong>rises</strong>", down = "<strong>falls</strong>";
+    if (sc.curve === "AD")
+        return sc.dir === "right"
+            ? `Price level ${up}, real GDP ${up}, unemployment falls.`
+            : `Price level ${down}, real GDP ${down}, unemployment rises.`;
+    if (sc.curve === "SRAS")
+        return sc.dir === "right"
+            ? `Price level ${down}, real GDP ${up}, unemployment falls.`
+            : `Price level ${up}, real GDP ${down}, unemployment rises (stagflation).`;
+    return sc.dir === "right"
+        ? `Full-employment output (Y<sub>f</sub>) ${up}: the economy can produce more in the long run.`
+        : `Full-employment output (Y<sub>f</sub>) ${down}: the economy can produce less in the long run.`;
+}
+
+document.getElementById("check").addEventListener("click", () => {
+    if (answered) return;
+    const curve = document.querySelector("input[name=curve]:checked");
+    const dir = document.querySelector("input[name=dir]:checked");
+    const fb = document.getElementById("feedback");
+    if (!curve || !dir) {
+        fb.className = "feedback wrong";
+        fb.innerHTML = "Pick a curve <em>and</em> a direction first.";
+        return;
+    }
+    answered = true;
+    tried++;
+    const sc = scenarios[order[idx]];
+    const ok = curve.value === sc.curve && dir.value === sc.dir;
+    if (ok) right++;
+    document.getElementById("score").textContent = `Score: ${right} / ${tried}`;
+    fb.className = "feedback " + (ok ? "right" : "wrong");
+    fb.innerHTML = (ok ? "<strong>Correct.</strong> " : `<strong>Not quite.</strong> The answer is <strong>${sc.curve} shifts ${sc.dir}</strong>. `)
+        + sc.why + "<br><br><strong>Result:</strong> " + outcome(sc);
+    document.querySelectorAll("input[type=radio]").forEach(r => r.disabled = true);
+    document.getElementById("check").disabled = true;
+    animateShift(sc);
+});
+
+document.getElementById("next").addEventListener("click", () => { idx++; loadScenario(); });
+
+order = shuffle([...scenarios.keys()]);
+loadScenario();
+</script>
+</body>
+</html>

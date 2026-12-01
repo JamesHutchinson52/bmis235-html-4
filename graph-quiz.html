@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<!--
+  Author: James Hutchinson
+  GU username: jhutchinson
+  Course: BMIS 235 - HTML-4 (Path 2: Full build)
+  Tool 2: Macro Graph Quiz
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="James Hutchinson">
+<title>Macro Graph Quiz · Macro Graph Trainer</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="ad-as-lab.html">AD–AS Shift Lab</a>
+    <a href="graph-quiz.html" class="current">Macro Graph Quiz</a>
+</nav>
+
+<main>
+<h1>Macro Graph Quiz</h1>
+<p class="lead">One event, one graph. Pick what happens, then study the graph that explains it.</p>
+
+<div class="panel" id="quiz">
+    <span class="score" id="score">Score: 0 / 0</span>
+    <span class="tag" id="graphName"></span>
+    <p class="scenario" id="question"></p>
+    <div class="layout">
+        <div>
+            <div class="options" id="options"></div>
+            <div class="feedback" id="feedback"></div>
+            <p><button id="next" class="secondary" style="display:none">Next question</button></p>
+        </div>
+        <svg class="graph" id="graph" viewBox="0 0 420 340" role="img" aria-label="Graph for this question"></svg>
+    </div>
+</div>
+
+<div class="panel" id="done" style="display:none">
+    <h2 style="margin-top:0">Round finished</h2>
+    <p id="finalScore"></p>
+    <p id="missedList"></p>
+    <button id="restart">Start a new round</button>
+</div>
+</main>
+
+<footer>James Hutchinson · BMIS 235 · HTML-4</footer>
+
+<script>
+// ---------- the questions ----------
+// graph: settings for the drawing.
+//   type "market": a demand curve and a supply curve ("up" = upward sloping, "vertical")
+//   shift: "S" or "D", dir: 1 = right, -1 = left
+//   type "phillips": kind "move" (movement along SRPC) or "shift" (SRPC shifts)
+const questions = [
+    { topic: "Money market",
+      q: "The Fed buys government bonds on the open market. What happens to the nominal interest rate?",
+      options: ["It rises", "It falls", "It stays the same", "Money demand shifts right"],
+      answer: 1,
+      why: "Buying bonds puts money into the banking system, so the money supply (MS) shifts right. With more money available, the nominal interest rate falls.",
+      graph: { type: "market", x: "Quantity of money", y: "Nominal interest rate", sym: "i", s: "MS", d: "MD", supply: "vertical", shift: "S", dir: 1 } },
+
+    { topic: "Money market",
+      q: "The Fed raises the reserve requirement. What happens in the money market?",
+      options: ["MS shifts right, interest rate falls", "MS shifts left, interest rate rises", "MD shifts left, interest rate falls", "MD shifts right, interest rate rises"],
+      answer: 1,
+      why: "A higher reserve requirement means banks can lend out less, so the money multiplier shrinks and the money supply shifts left. The nominal interest rate rises.",
+      graph: { type: "market", x: "Quantity of money", y: "Nominal interest rate", sym: "i", s: "MS", d: "MD", supply: "vertical", shift: "S", dir: -1 } },
+
+    { topic: "Money market",
+      q: "The price level rises, so people need more money for everyday purchases. What happens in the money market?",
+      options: ["MD shifts right, interest rate rises", "MS shifts right, interest rate falls", "MD shifts left, interest rate falls", "Nothing: only the Fed can change the money market"],
+      answer: 0,
+      why: "A higher price level (or higher nominal GDP) increases the demand for money (MD) at every interest rate. MD shifts right and the nominal interest rate rises.",
+      graph: { type: "market", x: "Quantity of money", y: "Nominal interest rate", sym: "i", s: "MS", d: "MD", supply: "vertical", shift: "D", dir: 1 } },
+
+    { topic: "Loanable funds",
+      q: "The government runs a larger budget deficit and borrows to cover it. What happens to the real interest rate?",
+      options: ["It falls", "It rises", "It stays the same", "It falls, then rises"],
+      answer: 1,
+      why: "Government borrowing increases the demand for loanable funds, so demand shifts right and the real interest rate rises. Higher rates can reduce private investment (crowding out). Some textbooks draw this as the supply of loanable funds shifting left instead; either way, the real interest rate rises. Check which version your class uses.",
+      graph: { type: "market", x: "Quantity of loanable funds", y: "Real interest rate", sym: "r", s: "S", d: "D", supply: "up", shift: "D", dir: 1 } },
+
+    { topic: "Loanable funds",
+      q: "Households decide to save a bigger share of their income. What happens in the loanable funds market?",
+      options: ["Supply shifts right, real interest rate falls", "Demand shifts right, real interest rate rises", "Supply shifts left, real interest rate rises", "Demand shifts left, real interest rate falls"],
+      answer: 0,
+      why: "Saving is the source of loanable funds. More saving shifts the supply of loanable funds right, which lowers the real interest rate and encourages investment.",
+      graph: { type: "market", x: "Quantity of loanable funds", y: "Real interest rate", sym: "r", s: "S", d: "D", supply: "up", shift: "S", dir: 1 } },
+
+    { topic: "Foreign exchange",
+      q: "U.S. interest rates rise compared with interest rates in other countries. What happens to the U.S. dollar?",
+      options: ["It depreciates", "It appreciates", "No change", "Supply of dollars shifts right"],
+      answer: 1,
+      why: "Higher U.S. interest rates make U.S. assets more attractive. Foreign investors need dollars to buy them, so demand for dollars shifts right and the dollar appreciates.",
+      graph: { type: "market", x: "Quantity of dollars", y: "Price of dollar (e.g. euros per $)", sym: "e", s: "S$", d: "D$", supply: "up", shift: "D", dir: 1 } },
+
+    { topic: "Foreign exchange",
+      q: "Americans start buying many more Japanese cars. What happens in the market for U.S. dollars?",
+      options: ["Demand for dollars shifts right, dollar appreciates", "Supply of dollars shifts right, dollar depreciates", "Supply of dollars shifts left, dollar appreciates", "Demand for dollars shifts left, dollar appreciates"],
+      answer: 1,
+      why: "To buy Japanese cars, Americans trade dollars for yen. That increases the supply of dollars on the foreign exchange market, so the supply of dollars shifts right and the dollar depreciates.",
+      graph: { type: "market", x: "Quantity of dollars", y: "Price of dollar (yen per $)", sym: "e", s: "S$", d: "D$", supply: "up", shift: "S", dir: 1 } },
+
+    { topic: "AD–AS",
+      q: "Congress raises taxes. In the short run, what happens to the price level and real GDP?",
+      options: ["Both rise", "Both fall", "Price level rises, real GDP falls", "Price level falls, real GDP rises"],
+      answer: 1,
+      why: "Higher taxes reduce disposable income and consumption, so AD shifts left. Moving down along SRAS, both the price level and real GDP fall.",
+      graph: { type: "market", x: "Real GDP", y: "Price level", sym: "P", s: "SRAS", d: "AD", supply: "up", shift: "D", dir: -1 } },
+
+    { topic: "AD–AS",
+      q: "The economy is in a recession and the government takes no action. What happens in the long run?",
+      options: ["AD shifts right on its own", "Nominal wages fall, SRAS shifts right, output returns to full employment", "LRAS shifts left to meet the new output", "Nothing: the recession is permanent"],
+      answer: 1,
+      why: "With high unemployment, nominal wages and other input costs eventually fall. Lower costs shift SRAS right, so real GDP returns to full employment at a lower price level. This is the economy's self-correction.",
+      graph: { type: "market", x: "Real GDP", y: "Price level", sym: "P", s: "SRAS", d: "AD", supply: "up", shift: "S", dir: 1 } },
+
+    { topic: "Phillips curve",
+      q: "AD increases. On the Phillips curve, what happens in the short run?",
+      options: ["The SRPC shifts right", "Movement up and left along the SRPC: higher inflation, lower unemployment", "Movement down and right along the SRPC", "The LRPC shifts left"],
+      answer: 1,
+      why: "An AD increase raises both the price level and real GDP. Higher output means lower unemployment, and the higher price level means higher inflation. That is a movement up and to the left along the SRPC, not a shift.",
+      graph: { type: "phillips", kind: "move", dir: 1 } },
+
+    { topic: "Phillips curve",
+      q: "An oil price shock shifts SRAS left. What happens on the Phillips curve?",
+      options: ["Movement up along the SRPC", "The SRPC shifts right", "The SRPC shifts left", "The LRPC shifts right"],
+      answer: 1,
+      why: "A negative supply shock raises inflation and unemployment at the same time (stagflation). The only way to show both rising is a rightward shift of the SRPC.",
+      graph: { type: "phillips", kind: "shift", dir: 1 } },
+
+    { topic: "Phillips curve",
+      q: "AD decreases. On the Phillips curve, what happens in the short run?",
+      options: ["Movement down and right along the SRPC: lower inflation, higher unemployment", "The SRPC shifts left", "The LRPC shifts right", "Movement up and left along the SRPC"],
+      answer: 0,
+      why: "An AD decrease lowers both the price level and real GDP. Lower inflation and higher unemployment are a movement down and to the right along the SRPC.",
+      graph: { type: "phillips", kind: "move", dir: -1 } }
+];
+
+// ---------- drawing ----------
+const svg = document.getElementById("graph");
+const X0 = 70, Y0 = 290, W = 300, H = 240, MIDX = X0 + 150, MIDY = Y0 - 120, K = 0.75, HALF = 105, SHIFT = 45;
+
+function ln(x1, y1, x2, y2, color, dashed, w) {
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w || 3}" ${dashed ? 'stroke-dasharray="6 5" opacity="0.5"' : ''}/>`;
+}
+function tx(x, y, t, color, anchor, size) {
+    return `<text x="${x}" y="${y}" fill="${color}" font-size="${size || 13}" font-weight="bold" text-anchor="${anchor || 'start'}">${t}</text>`;
+}
+function axes(xl, yl) {
+    return ln(X0, Y0 - H - 15, X0, Y0, "#1f2430", false, 2) + ln(X0, Y0, X0 + W + 20, Y0, "#1f2430", false, 2)
+        + `<text x="${X0 - 12}" y="${Y0 - H - 24}" font-size="12" fill="#1f2430">${yl}</text>`
+        + `<text x="${X0 + W + 20}" y="${Y0 + 32}" font-size="12" fill="#1f2430" text-anchor="end">${xl}</text>`;
+}
+function demand(off, dashed, name) {
+    const x1 = MIDX + off - HALF, x2 = MIDX + off + HALF;
+    return ln(x1, MIDY - K * HALF, x2, MIDY + K * HALF, "#2f6fb0", dashed) + (name ? tx(x2 + 3, MIDY + K * HALF + 4, name, "#2f6fb0") : "");
+}
+function supply(off, dashed, name, vertical) {
+    if (vertical) {
+        const x = MIDX + off;
+        return ln(x, Y0 - H + 10, x, Y0, "#c8553d", dashed) + (name ? tx(x, Y0 - H + 2, name, "#c8553d", "middle") : "");
+    }
+    const x1 = MIDX + off - HALF, x2 = MIDX + off + HALF;
+    return ln(x1, MIDY + K * HALF, x2, MIDY - K * HALF, "#c8553d", dashed) + (name ? tx(x2 + 3, MIDY - K * HALF - 2, name, "#c8553d") : "");
+}
+function eq(d, s, vertical) {
+    if (vertical) return { x: MIDX + s, y: MIDY + K * (s - d) };
+    return { x: MIDX + (d + s) / 2, y: MIDY + K * (s - d) / 2 };
+}
+function guides(e, tag) {
+    return `<line x1="${X0}" y1="${e.y}" x2="${e.x}" y2="${e.y}" stroke="#5d6675" stroke-dasharray="3 4"/>`
+        + `<line x1="${e.x}" y1="${e.y}" x2="${e.x}" y2="${Y0}" stroke="#5d6675" stroke-dasharray="3 4"/>`
+        + `<circle cx="${e.x}" cy="${e.y}" r="5" fill="#1f2430"/>`
+        + `<text x="${X0 - 6}" y="${e.y + 4}" font-size="11" text-anchor="end" fill="#5d6675">${tag}</text>`;
+}
+
+function drawMarket(g, revealed) {
+    let s = axes(g.x, g.y);
+    const v = g.supply === "vertical";
+    const amt = revealed ? SHIFT * g.dir : 0;
+    const d2 = g.shift === "D" ? amt : 0, s2 = g.shift === "S" ? amt : 0;
+    if (revealed) {
+        s += g.shift === "D" ? demand(0, true, "") : supply(0, true, "", v);
+    }
+    s += demand(d2, false, revealed && g.shift === "D" ? g.d + "₂" : g.d);
+    s += supply(s2, false, revealed && g.shift === "S" ? g.s + "₂" : g.s, v);
+    if (revealed) {
+        s += guides(eq(0, 0, v), g.sym + "₁") + guides(eq(d2, s2, v), g.sym + "₂");
+        // arrow showing direction of the shift
+        const ay = g.shift === "S" && v ? Y0 - H + 30 : MIDY - 95;
+        const ax = MIDX + (g.dir > 0 ? 70 : -70) * (g.shift === "S" && v ? 0.4 : 1);
+        s += `<text x="${ax}" y="${ay}" font-size="22" text-anchor="middle" fill="#1f2430">${g.dir > 0 ? "→" : "←"}</text>`;
+    } else {
+        s += guides(eq(0, 0, v), g.sym + "₁");
+    }
+    svg.innerHTML = s;
+}
+
+function drawPhillips(g, revealed) {
+    let s = axes("Unemployment rate", "Inflation rate");
+    const lrx = MIDX;
+    s += ln(lrx, Y0 - H + 10, lrx, Y0, "#2a9d5c") + tx(lrx, Y0 - H + 2, "LRPC", "#2a9d5c", "middle");
+    // SRPC: downward sloping, slightly curved
+    const srpc = (off, dashed, name) => {
+        const pts = [];
+        for (let t = -1; t <= 1.001; t += 0.1) {
+            const x = MIDX + off + t * 120;
+            const y = MIDY + t * 80 - (1 - t * t) * 10;
+            pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+        }
+        const end = pts[pts.length - 1].split(",");
+        return `<polyline points="${pts.join(" ")}" fill="none" stroke="#c8553d" stroke-width="3" ${dashed ? 'stroke-dasharray="6 5" opacity="0.5"' : ''}/>`
+            + (name ? tx(+end[0] - 4, +end[1] + 20, name, "#c8553d", "end") : "");
+    };
+    const pointOn = (off, t) => ({ x: MIDX + off + t * 120, y: MIDY + t * 80 - (1 - t * t) * 10 });
+
+    if (!revealed || g.kind === "move") {
+        s += srpc(0, false, "SRPC");
+        const a = pointOn(0, 0);
+        s += `<circle cx="${a.x}" cy="${a.y}" r="6" fill="#1f2430"/>` + tx(a.x + 8, a.y - 8, "A", "#1f2430");
+        if (revealed) {
+            const b = pointOn(0, g.dir > 0 ? -0.55 : 0.55);
+            s += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#1f2430" stroke-width="2" marker-end="url(#arr)"/>`;
+            s += `<circle cx="${b.x}" cy="${b.y}" r="6" fill="#2f6fb0"/>` + tx(b.x + 8, b.y - 8, "B", "#2f6fb0");
+        }
+    } else {
+        s += srpc(0, true, "") + srpc(SHIFT * g.dir, false, "SRPC₂");
+        s += `<text x="${MIDX + 75}" y="${MIDY - 70}" font-size="22" text-anchor="middle" fill="#1f2430">${g.dir > 0 ? "→" : "←"}</text>`;
+    }
+    s = `<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2430"/></marker></defs>` + s;
+    svg.innerHTML = s;
+}
+
+function drawGraph(g, revealed) {
+    if (g.type === "phillips") drawPhillips(g, revealed); else drawMarket(g, revealed);
+}
+
+// ---------- quiz logic ----------
+let order = [], idx = 0, right = 0, missed = [];
+
+function shuffle(a) {
+    for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+}
+
+function start() {
+    order = shuffle([...questions.keys()]);
+    idx = 0; right = 0; missed = [];
+    document.getElementById("quiz").style.display = "";
+    document.getElementById("done").style.display = "none";
+    show();
+}
+
+function show() {
+    const item = questions[order[idx]];
+    document.getElementById("graphName").textContent = `${item.topic} · Question ${idx + 1} of ${order.length}`;
+    document.getElementById("question").textContent = item.q;
+    document.getElementById("score").textContent = `Score: ${right} / ${idx}`;
+    const box = document.getElementById("options");
+    box.innerHTML = "";
+    item.options.forEach((text, i) => {
+        const b = document.createElement("button");
+        b.textContent = text;
+        b.addEventListener("click", () => choose(i));
+        box.appendChild(b);
+    });
+    const fb = document.getElementById("feedback");
+    fb.className = "feedback"; fb.innerHTML = "";
+    document.getElementById("next").style.display = "none";
+    drawGraph(item.graph, false);
+}
+
+function choose(i) {
+    const item = questions[order[idx]];
+    const buttons = document.querySelectorAll("#options button");
+    buttons.forEach((b, j) => {
+        b.disabled = true;
+        if (j === item.answer) b.classList.add("correct");
+        else if (j === i) b.classList.add("incorrect");
+    });
+    const ok = i === item.answer;
+    if (ok) right++; else missed.push(item.topic);
+    document.getElementById("score").textContent = `Score: ${right} / ${idx + 1}`;
+    const fb = document.getElementById("feedback");
+    fb.className = "feedback " + (ok ? "right" : "wrong");
+    fb.innerHTML = (ok ? "<strong>Correct.</strong> " : "<strong>Not quite.</strong> ") + item.why;
+    const next = document.getElementById("next");
+    next.textContent = idx + 1 < order.length ? "Next question" : "See my results";
+    next.style.display = "";
+    drawGraph(item.graph, true);
+}
+
+document.getElementById("next").addEventListener("click", () => {
+    idx++;
+    if (idx < order.length) { show(); return; }
+    document.getElementById("quiz").style.display = "none";
+    document.getElementById("done").style.display = "";
+    const pct = Math.round(100 * right / order.length);
+    document.getElementById("finalScore").innerHTML = `You got <strong>${right} of ${order.length}</strong> (${pct}%).`;
+    if (missed.length) {
+        const counts = {};
+        missed.forEach(t => counts[t] = (counts[t] || 0) + 1);
+        const list = Object.entries(counts).map(([t, n]) => `${t} (${n} missed)`).join(", ");
+        document.getElementById("missedList").innerHTML = `Graphs to review: <strong>${list}</strong>.`;
+    } else {
+        document.getElementById("missedList").textContent = "No misses. Try the AD–AS Shift Lab next.";
+    }
+});
+
+document.getElementById("restart").addEventListener("click", start);
+start();
+</script>
+</body>
+</html>

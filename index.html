@@ -2,93 +2,62 @@
 <!--
   Author: James Hutchinson
   GU username: jhutchinson
-  Course: BMIS 235 - HTML-3
+  Course: BMIS 235 - HTML-4 (Path 2: Full build)
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="James Hutchinson">
-<title>The Big Three of Tennis</title>
-
-<!-- this one line connects the page to the stylesheet -->
+<title>Macro Graph Trainer</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<!-- ===== MENU ============================================================
-     The menu is four links. Each link wraps an image instead of words.
-     Build it once on this page, check that every link works,
-     then copy the whole <nav> block and paste it over the menu on the
-     other three pages, so every page has the exact same menu.
-     ===================================================================== -->
 <nav>
-    <a href="index.html"><img src="img/home.png" alt="Home"></a>
-    <a href="nadal.html"><img src="img/nadal.png" alt="Nadal"></a>
-    <a href="djokovic.html"><img src="img/djokovic.png" alt="Djokovic"></a>
-    <a href="federer.html"><img src="img/federer.png" alt="Federer"></a>
+    <a href="index.html" class="current">Home</a>
+    <a href="ad-as-lab.html">AD–AS Shift Lab</a>
+    <a href="graph-quiz.html">Macro Graph Quiz</a>
 </nav>
 
-<h1>The Big Three of Tennis</h1>
-<p>For almost twenty years, three men won nearly every major title in men's tennis: Rafael Nadal, Novak Djokovic and Roger Federer. Together they won 66 Grand Slam singles titles and pushed each other to levels nobody had reached before.</p>
-<p>Use the menu to visit a page for each player, with his story, his records and the one match that defines him.</p>
+<main>
+<h1>Macro Graph Trainer</h1>
+<p class="lead">Practice tools I built to fix the one thing holding back my macroeconomics grade.</p>
 
-<h2>Who has the most?</h2>
-<p>Click each card below to flip it and see the player's Grand Slam total.</p>
+<!-- ===== TOP: THE PROBLEM ===== -->
+<h2>The problem</h2>
+<section class="problem">
+    <dl>
+        <dt>The problem</dt>
+        <dd>Macroeconomic graphs.</dd>
+        <dt>How I know it's real</dt>
+        <dd>I have gotten low C's on all my tests.</dd>
+        <dt>What "fixed" looks like</dt>
+        <dd>Getting an A on my final.</dd>
+    </dl>
+</section>
 
-<!-- ===== SHOWCASE ======================================================
-     This box is empty on purpose. In Part 7 you paste an interactive
-     graphic BETWEEN the opening <div> and the closing </div> below.
-     ===================================================================== -->
-<div class="showcase">
-<!-- HTML: three flip cards, one per player. Click a card to flip it and see career stats. -->
-<div class="showcase-cards">
-  <button class="showcase-card" type="button" aria-pressed="false">
-    <span class="showcase-front"><strong>Nadal</strong><em>The King of Clay</em><small>Click to flip</small></span>
-    <span class="showcase-back"><strong>22</strong>Grand Slam titles<small>14 French Opens</small></span>
-  </button>
-  <button class="showcase-card" type="button" aria-pressed="false">
-    <span class="showcase-front"><strong>Djokovic</strong><em>Nole</em><small>Click to flip</small></span>
-    <span class="showcase-back"><strong>24</strong>Grand Slam titles<small>10 Australian Opens</small></span>
-  </button>
-  <button class="showcase-card" type="button" aria-pressed="false">
-    <span class="showcase-front"><strong>Federer</strong><em>The Maestro</em><small>Click to flip</small></span>
-    <span class="showcase-back"><strong>20</strong>Grand Slam titles<small>8 Wimbledons</small></span>
-  </button>
+<!-- ===== MIDDLE: THE TOOLS ===== -->
+<h2>The tools</h2>
+<div class="tools">
+    <a class="tool-card" href="ad-as-lab.html">
+        <h3>AD–AS Shift Lab</h3>
+        <p>Read an event, predict which curve shifts and which way, then watch the graph move and see what happens to the price level and real GDP.</p>
+    </a>
+    <a class="tool-card" href="graph-quiz.html">
+        <h3>Macro Graph Quiz</h3>
+        <p>Scenario questions across the money market, loanable funds, foreign exchange, AD–AS and the Phillips curve, with the graph drawn for every answer.</p>
+    </a>
 </div>
 
-<!-- CSS: brand colors and flip animation. Every rule starts with .showcase so it only affects this box. -->
-<style>
-.showcase { max-width: 640px; margin: 30px auto; }
-.showcase .showcase-cards { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
-.showcase .showcase-card { width: 180px; height: 220px; padding: 0; border: none; background: none; cursor: pointer; perspective: 800px; position: relative; font-family: Verdana, Geneva, sans-serif; }
-.showcase .showcase-front,
-.showcase .showcase-back { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 12px; border: 4px solid #123b24; backface-visibility: hidden; transition: transform 0.5s; }
-.showcase .showcase-front { background-color: #1f5f3a; color: #d9f24a; }
-.showcase .showcase-back { background-color: #d9f24a; color: #123b24; transform: rotateY(180deg); font-size: 15px; }
-.showcase .showcase-card.is-flipped .showcase-front { transform: rotateY(-180deg); }
-.showcase .showcase-card.is-flipped .showcase-back { transform: rotateY(0deg); }
-.showcase .showcase-front strong { font-size: 22px; }
-.showcase .showcase-back strong { font-size: 54px; line-height: 1; }
-.showcase .showcase-front em { color: #ffffff; font-size: 14px; }
-.showcase .showcase-card small { font-size: 12px; opacity: 0.8; }
-.showcase .showcase-card:focus-visible { outline: 3px solid #123b24; outline-offset: 4px; border-radius: 12px; }
-</style>
+<!-- ===== BOTTOM: DID IT WORK? ===== -->
+<h2>Did it work?</h2>
+<p><strong>How I used the tools:</strong> <span class="fill-in">[How often you practiced, and your scores at the start vs. the end]</span></p>
+<p><strong>Classmate test:</strong> <span class="fill-in">[Who tested it and what they said]</span></p>
+<p><strong>What I changed because of the feedback:</strong> <span class="fill-in">[The change you made]</span></p>
+<p><strong>The result:</strong> <span class="fill-in">[Your next test or final grade, and whether that counts as fixed]</span></p>
+</main>
 
-<!-- JavaScript: flips a card when it is clicked (or chosen with the keyboard). -->
-<script>
-document.querySelectorAll('.showcase .showcase-card').forEach(function (card) {
-  card.addEventListener('click', function () {
-    var flipped = card.classList.toggle('is-flipped');
-    card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
-  });
-});
-</script>
-</div>
-
-<p>Have a favorite Big Three match I should add? <a href="mailto:jhutchinson@zagmail.gonzaga.edu">Email me</a>.</p>
-
-<!-- Footer: fill in your name -->
-<footer>Built by James Hutchinson &middot; BMIS 235</footer>
-
+<footer>James Hutchinson · BMIS 235 · HTML-4</footer>
 </body>
 </html>
