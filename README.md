@@ -18,7 +18,7 @@ Instructions: https://gu-27.github.io/html-module/html-4.html
 
 - `index.html`: home page with the problem at the top, tool links in the middle and "Did it work?" at the bottom
 - `ad-as-lab.html`: **AD–AS Shift Lab**. Read an event, predict which curve shifts (AD, SRAS or LRAS) and which way, then watch the graph animate and see what happens to the price level and real GDP.
-- `graph-quiz.html`: **Macro Graph Quiz**. 57 questions. It opens on the next test's material: Chapter 15 (federal budgets: outlays, transfer payments, mandatory vs. discretionary spending, progressive taxes, tax bill calculations, deficits and debt) and Chapter 16 (fiscal policy, the multiplier, time lags, automatic stabilizers, crowding out, supply-side policy). A menu also offers each chapter alone, graphs only, or all topics, including the money market, foreign exchange and the Phillips curve.
+- `graph-quiz.html`: **Macro Graph Quiz**. 57 questions. It opens on the final exam's material: Chapter 15 (federal budgets: outlays, transfer payments, mandatory vs. discretionary spending, progressive taxes, tax bill calculations, deficits and debt) and Chapter 16 (fiscal policy, the multiplier, time lags, automatic stabilizers, crowding out, supply-side policy). A menu also offers each chapter alone, graphs only, or all topics, including the money market, foreign exchange and the Phillips curve.
 - `styles.css`: shared styles for every page
 
 ## Deploying with Cloudflare
