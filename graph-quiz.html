@@ -26,8 +26,10 @@
 <p class="lead">One event at a time. Pick what happens, then study the explanation and the graph.</p>
 <p><label for="topicPick"><strong>Practice:</strong></label>
 <select id="topicPick">
-    <option value="all">All topics</option>
+    <option value="test">Next test: Chapters 15–16</option>
+    <option value="ch15">Chapter 15: Federal budgets</option>
     <option value="ch16">Chapter 16: Fiscal policy</option>
+    <option value="all">All topics</option>
     <option value="graphs">Graphs only</option>
 </select></p>
 
@@ -62,6 +64,139 @@
 //   shift: "S" or "D", dir: 1 = right, -1 = left
 //   type "phillips": kind "move" (movement along SRPC) or "shift" (SRPC shifts)
 const questions = [
+    { topic: "Federal budget", ch: 15,
+      q: "What are government outlays made of?",
+      options: ["Government spending + transfer payments", "Taxes + fees", "Government spending only", "Transfer payments + interest rates"],
+      answer: 0,
+      why: "Outlays are the uses of government funds: government spending (buying goods and services) plus transfer payments.",
+      graph: null },
+
+    { topic: "Federal budget", ch: 15,
+      q: "Which of these is a transfer payment?",
+      options: ["Building a bridge", "Buying military equipment", "A Social Security check", "Paying a government employee's salary"],
+      answer: 2,
+      why: "A transfer payment is money paid to individuals when no good or service is received in return, like Social Security or welfare. The others are government spending on goods and services.",
+      graph: null },
+
+    { topic: "Federal budget", ch: 15,
+      q: "Why are transfer payments not counted in GDP?",
+      options: ["They are too small to matter", "No good or service is produced in exchange; money just moves from one group to another", "They are paid by states, not the federal government", "They are counted as investment instead"],
+      answer: 1,
+      why: "Transfer payments are a wealth transfer, not new production, so they aren't included in GDP.",
+      graph: null },
+
+    { topic: "Federal budget", ch: 15,
+      q: "Which is a mandatory outlay?",
+      options: ["Defense spending", "Building new roads", "Medicare", "Payments to government workers"],
+      answer: 2,
+      why: "Mandatory outlays come from ongoing programs like Social Security and Medicare and can't be changed in the annual budget process without changing the law. The others are discretionary.",
+      graph: null },
+
+    { topic: "Federal budget", ch: 15,
+      q: "What is the main reason Social Security and Medicare spending has grown?",
+      options: ["Higher defense spending", "Demographic changes: more retirees, longer life expectancy and fewer workers per beneficiary", "Lower Social Security taxes", "Fewer people qualifying for benefits"],
+      answer: 1,
+      why: "Baby boomers are retiring and people live longer, so more people draw benefits while fewer workers pay in. Workers per beneficiary fell from more than five in 1960 to fewer than three now.",
+      graph: null },
+
+    { topic: "Federal budget", ch: 15,
+      q: "Where does most federal tax revenue come from?",
+      options: ["Corporate taxes", "Customs and excise taxes", "Payroll taxes (Social Security and Medicare) and income taxes", "Estate and gift taxes"],
+      answer: 2,
+      why: "Payroll and income taxes made up 83% of federal tax revenue in 2021. Corporate, estate and gift, excise and customs taxes make up the rest.",
+      graph: null },
+
+    { topic: "Taxes", ch: 15,
+      q: "What does it mean that the U.S. income tax is progressive?",
+      options: ["Everyone pays the same percentage", "Higher-income people pay a larger fraction of their income in taxes", "Tax rates go down as income rises", "Only corporations pay income tax"],
+      answer: 1,
+      why: "In a progressive system, marginal tax rates rise with income, so higher earners pay a larger share of their income.",
+      graph: null },
+
+    { topic: "Taxes", ch: 15,
+      q: "What is the difference between the marginal and average tax rate?",
+      options: ["Marginal = total tax ÷ income; average = rate on the next dollar", "Marginal = rate on the next dollar earned; average = total tax ÷ taxable income", "They are always equal", "Average is always higher than marginal"],
+      answer: 1,
+      why: "The marginal rate applies to the next dollar of income. The average rate is total tax paid divided by taxable income. In a progressive system, the average rate is lower than the marginal rate.",
+      graph: null },
+
+    { topic: "Taxes", ch: 15,
+      q: "Tax brackets: 10% on $0–$8,000, 20% on $8,001–$25,000, 30% above $25,000. What is the tax bill on $20,000 of taxable income?",
+      options: ["$2,000", "$3,200", "$4,000", "$6,000"],
+      answer: 1,
+      why: "10% × $8,000 = $800, plus 20% × ($20,000 − $8,000) = $2,400. Total = $3,200. You only pay 20% on the dollars inside the 20% bracket.",
+      graph: null },
+
+    { topic: "Taxes", ch: 15,
+      q: "Same brackets (10% to $8,000, 20% to $25,000, 30% above). Someone earns $20,000 and pays $3,200. What is their average tax rate?",
+      options: ["10%", "16%", "20%", "30%"],
+      answer: 1,
+      why: "Average tax rate = total tax ÷ taxable income = $3,200 ÷ $20,000 = 16%. That's below their 20% marginal rate.",
+      graph: null },
+
+    { topic: "Taxes", ch: 15,
+      q: "Same brackets (10% to $8,000, 20% to $25,000, 30% above). What is the tax bill on $30,000?",
+      options: ["$5,700", "$6,000", "$9,000", "$4,200"],
+      answer: 0,
+      why: "10% × $8,000 = $800, plus 20% × ($25,000 − $8,000) = $3,400, plus 30% × ($30,000 − $25,000) = $1,500. Total = $5,700 (an average rate of 19%).",
+      graph: null },
+
+    { topic: "Taxes", ch: 15,
+      q: "Brackets: everything from $86,376 to $164,925 is taxed at 24%, and the next bracket is 32%. Someone earns $164,926. How is that last dollar taxed?",
+      options: ["At 24%", "At 32%", "All their income is now taxed at 32%", "It isn't taxed"],
+      answer: 1,
+      why: "Marginal rates only apply to dollars inside each bracket. The one dollar above $164,925 is taxed at 32%; everything else keeps its lower rate.",
+      graph: null },
+
+    { topic: "Deficits and debt", ch: 15,
+      q: "How is the annual budget deficit or surplus calculated?",
+      options: ["Outlays − revenues", "Revenues − outlays", "Debt − GDP", "Taxes − transfer payments"],
+      answer: 1,
+      why: "Annual deficit or surplus = revenues − outlays. If outlays are bigger than revenues, the result is negative: a deficit.",
+      graph: null },
+
+    { topic: "Deficits and debt", ch: 15,
+      q: "What is the difference between the deficit and the national debt?",
+      options: ["They are the same thing", "The deficit is one year's shortfall; the debt is the total of all accumulated deficits", "The debt is one year's shortfall; the deficit is the total", "The deficit is owed to foreign countries; the debt is owed to Americans"],
+      answer: 1,
+      why: "A deficit is outlays above revenue in a single year. The national debt is the cumulative sum of all annual deficits: the total the government has borrowed.",
+      graph: null },
+
+    { topic: "Deficits and debt", ch: 15,
+      q: "Why do budget deficits tend to grow during recessions?",
+      options: ["Tax revenue rises and outlays fall", "Tax revenue falls as incomes drop, and outlays rise as the government stimulates the economy", "The Fed prints more money", "Social Security benefits stop"],
+      answer: 1,
+      why: "Deficits grow when outlays increase, revenues decrease, or both. In a recession, both happen.",
+      graph: null },
+
+    { topic: "Deficits and debt", ch: 15,
+      q: "How does the government pay for a budget deficit?",
+      options: ["By raising the reserve requirement", "By selling Treasury bonds", "By cutting Social Security", "It doesn't have to pay for it"],
+      answer: 1,
+      why: "The government borrows by selling Treasury securities (bonds), which must be repaid later with interest.",
+      graph: null },
+
+    { topic: "Deficits and debt", ch: 15,
+      q: "Why is the deficit-to-GDP ratio a better measure than the dollar deficit?",
+      options: ["It ignores inflation", "It accounts for the size and growth of the economy", "It only counts foreign debt", "It is always smaller"],
+      answer: 1,
+      why: "The ratio accounts for economic growth. The 2009 deficit was a record in dollars, but deficits during WWII were larger as a share of GDP.",
+      graph: null },
+
+    { topic: "Deficits and debt", ch: 15,
+      q: "Which is a concern about a large national debt?",
+      options: ["It lowers interest rates", "Crowding out of private investment, which slows economic growth", "It automatically increases LRAS", "It eliminates the need for taxes"],
+      answer: 1,
+      why: "Government borrowing can crowd out private investment and slow growth. Other concerns: a loss of trust in the government would push its interest rates up, and the debt doesn't include future Social Security shortfalls.",
+      graph: null },
+
+    { topic: "Deficits and debt", ch: 15,
+      q: "Foreigners buy more U.S. Treasury bonds. What happens in the U.S. loanable funds market?",
+      options: ["Supply of loanable funds shifts right; the real interest rate falls", "Demand shifts right; the real interest rate rises", "Supply shifts left; the real interest rate rises", "Nothing changes"],
+      answer: 0,
+      why: "Foreign lending increases the supply of loanable funds, which lowers interest rates. That's why the notes say foreign ownership of U.S. debt isn't a major concern (about a third is held abroad).",
+      graph: { type: "market", x: "Quantity of loanable funds", y: "Real interest rate", sym: "r", s: "S", d: "D", supply: "up", shift: "S", dir: 1 } },
+
     { topic: "Fiscal policy",
       q: "What is the difference between fiscal policy and monetary policy?",
       options: ["Fiscal uses the money supply; monetary uses taxes and spending", "Fiscal uses government spending and taxes; monetary uses the money supply", "They are the same thing", "Fiscal policy is set by the Fed"],
@@ -446,6 +581,8 @@ function start() {
     const ch16 = ["Fiscal policy", "Spending multiplier", "Deficit and debt", "Fiscal policy issues", "Supply-side policy"];
     let keys = [...questions.keys()];
     if (pick === "ch16") keys = keys.filter(k => ch16.includes(questions[k].topic));
+    if (pick === "ch15") keys = keys.filter(k => questions[k].ch === 15);
+    if (pick === "test") keys = keys.filter(k => questions[k].ch === 15 || ch16.includes(questions[k].topic));
     if (pick === "graphs") keys = keys.filter(k => questions[k].graph);
     order = shuffle(keys);
     idx = 0; right = 0; missed = [];

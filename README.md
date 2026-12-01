@@ -18,7 +18,7 @@ Instructions: https://gu-27.github.io/html-module/html-4.html
 
 - `index.html`: home page with the problem at the top, tool links in the middle and "Did it work?" at the bottom
 - `ad-as-lab.html`: **AD–AS Shift Lab**. Read an event, predict which curve shifts (AD, SRAS or LRAS) and which way, then watch the graph animate and see what happens to the price level and real GDP.
-- `graph-quiz.html`: **Macro Graph Quiz**. 38 questions across the money market, loanable funds, foreign exchange, AD–AS, the Phillips curve and Chapter 16 fiscal policy (multiplier, deficits, time lags, automatic stabilizers, crowding out, supply-side policy). A menu lets you practice all topics, Chapter 16 only, or graphs only.
+- `graph-quiz.html`: **Macro Graph Quiz**. 57 questions. It opens on the next test's material: Chapter 15 (federal budgets: outlays, transfer payments, mandatory vs. discretionary spending, progressive taxes, tax bill calculations, deficits and debt) and Chapter 16 (fiscal policy, the multiplier, time lags, automatic stabilizers, crowding out, supply-side policy). A menu also offers each chapter alone, graphs only, or all topics, including the money market, foreign exchange and the Phillips curve.
 - `styles.css`: shared styles for every page
 
 ## Deploying with Cloudflare
@@ -30,7 +30,7 @@ Instructions: https://gu-27.github.io/html-module/html-4.html
 
 ## Checking the tools against class material
 
-Checked against my Chapter 16 (Fiscal Policy) notes: the fiscal policy, multiplier, deficit, time lag, automatic stabilizer, crowding out, savings adjustment and supply-side questions follow the examples and definitions in those slides, and government borrowing is treated as a demander of loanable funds, as in class. The money market, foreign exchange and Phillips curve questions come from other chapters and still need checking against those notes.
+Checked against my Chapter 15 (Federal Budgets) and Chapter 16 (Fiscal Policy) notes. The Chapter 15 questions use the definitions, tax bracket example and debt facts from those slides. For Chapter 16, the fiscal policy, multiplier, deficit, time lag, automatic stabilizer, crowding out, savings adjustment and supply-side questions follow the examples and definitions in those slides, and government borrowing is treated as a demander of loanable funds, as in class. The money market, foreign exchange and Phillips curve questions come from other chapters and still need checking against those notes.
 
 ## How AI helped
 
