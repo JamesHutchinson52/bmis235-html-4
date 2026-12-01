@@ -50,7 +50,7 @@
             <div class="feedback" id="feedback"></div>
         </div>
 
-        <svg class="graph" id="graph" viewBox="0 0 420 340" role="img" aria-label="Aggregate demand and aggregate supply graph"></svg>
+        <svg class="graph" id="graph" viewBox="0 0 420 345" role="img" aria-label="Aggregate demand and aggregate supply graph"></svg>
     </div>
 </div>
 
@@ -64,6 +64,7 @@
         <li><strong>LRAS shifts right:</strong> the economy's full-employment output grows (long-run growth).</li>
     </ul>
     <p class="note">Dashed lines are the curves before the event. Solid lines are after. Y<sub>f</sub> is full-employment output, where LRAS sits.</p>
+    <p class="note">The numbers are an illustration: the economy starts at full employment with a price level of 100 and real GDP of $20 trillion, and each shift moves a curve $1 trillion.</p>
 </div>
 </main>
 
@@ -75,9 +76,11 @@
 // why: the explanation shown after the student answers.
 const scenarios = [
     { text: "The government sends every family a tax rebate, like the 2008 Economic Stimulus Act.", curve: "AD", dir: "right",
-      why: "A tax rebate raises disposable income, so consumption (C) rises and AD shifts right. This is expansionary fiscal policy." },
+      why: "A tax rebate raises disposable income, so consumption (C) rises and AD shifts right. This is expansionary fiscal policy.",
+      ex: "The 2008 rebate totaled $168 billion, and a typical family of four received $1,800. The goal was to raise consumption and AD." },
     { text: "Congress cuts government spending to pay down the national debt.", curve: "AD", dir: "left",
-      why: "Lower government spending (G) shifts AD left. This is contractionary fiscal policy." },
+      why: "Lower government spending (G) shifts AD left. This is contractionary fiscal policy.",
+      ex: "Congress cuts spending by $200 billion and the MPC is 0.8. The multiplier is 1 ÷ (1 − 0.8) = 5, so AD shifts left by 5 × $200B = <strong>$1 trillion</strong>." },
     { text: "The government offers R&D tax credits to firms.", curve: "LRAS", dir: "right",
       why: "This is supply-side fiscal policy. R&D tax credits improve technology, which raises long-run productive capacity, so LRAS shifts right." },
     { text: "The government subsidizes college education so more workers gain skills.", curve: "LRAS", dir: "right",
@@ -85,7 +88,8 @@ const scenarios = [
     { text: "Consumer confidence jumps and households spend more.", curve: "AD", dir: "right",
       why: "Consumption (C) is part of AD = C + I + G + (X − M). More consumer spending shifts AD right." },
     { text: "Congress increases government spending on highways.", curve: "AD", dir: "right",
-      why: "Government spending (G) is a component of AD, so AD shifts right. This is expansionary fiscal policy." },
+      why: "Government spending (G) is a component of AD, so AD shifts right. This is expansionary fiscal policy.",
+      ex: "Congress spends $250 billion on highways and the MPC is 0.75. The multiplier is 1 ÷ (1 − 0.75) = 4, so AD shifts right by 4 × $250B = <strong>$1 trillion</strong>." },
     { text: "Congress raises personal income taxes.", curve: "AD", dir: "left",
       why: "Higher taxes cut disposable income, so consumption falls and AD shifts left. This is contractionary fiscal policy." },
     { text: "The Fed buys government bonds on the open market.", curve: "AD", dir: "right",
@@ -121,6 +125,15 @@ const SHIFT = 45;                 // how far a curve moves
 const BASE_X = X0 + 150;          // where curves cross at the start (= LRAS)
 const SLOPE = 0.75;               // steepness of AD and SRAS
 const svg = document.getElementById("graph");
+
+// ---------- numbers on the graph ----------
+// Start: full employment, price level 100, real GDP $20 trillion.
+// A full curve shift (SHIFT px) = $1 trillion sideways.
+const PX_PER_TRILLION = SHIFT;
+const PX_PER_POINT = (SLOPE * SHIFT / 2) / 5;    // a full AD or SRAS shift moves the price level 5 points
+function priceAt(y) { return Math.round(100 - (y - (Y0 - H / 2)) / PX_PER_POINT); }
+function gdpAt(x) { return 20 + (x - BASE_X) / PX_PER_TRILLION; }
+function money(t) { return "$" + t.toFixed(1) + "T"; }
 
 // equilibrium where AD and SRAS cross
 function equilibrium(ad, sras) {
@@ -163,7 +176,7 @@ function draw(start, now, showOld, shifted) {
     s += line(X0, Y0 - H - 20, X0, Y0, "#1f2430", false, 2);
     s += line(X0, Y0, X0 + W + 20, Y0, "#1f2430", false, 2);
     s += `<text x="${X0 - 10}" y="${Y0 - H - 28}" font-size="12" fill="#1f2430">Price level</text>`;
-    s += `<text x="${X0 + W + 20}" y="${Y0 + 30}" font-size="12" fill="#1f2430" text-anchor="end">Real GDP</text>`;
+    s += `<text x="${X0 + W + 20}" y="${Y0 + 44}" font-size="12" fill="#1f2430" text-anchor="end">Real GDP</text>`;
 
     // old curves (dashed)
     if (showOld) {
@@ -183,19 +196,19 @@ function draw(start, now, showOld, shifted) {
     // equilibrium points and guide lines
     const e1 = equilibrium(start.ad, start.sras);
     const e2 = equilibrium(now.ad, now.sras);
-    const guides = (e, tag) =>
+    const guides = (e, row) =>
         `<line x1="${X0}" y1="${e.y}" x2="${e.x}" y2="${e.y}" stroke="#5d6675" stroke-dasharray="3 4"/>` +
-        `<line x1="${e.x}" y1="${e.y}" x2="${e.x}" y2="${Y0}" stroke="#5d6675" stroke-dasharray="3 4"/>` +
-        `<text x="${X0 - 6}" y="${e.y + 4}" font-size="11" text-anchor="end" fill="#5d6675">P${tag}</text>` +
-        `<text x="${e.x}" y="${Y0 + 15}" font-size="11" text-anchor="middle" fill="#5d6675">Y${tag}</text>` +
+        `<line x1="${e.x}" y1="${e.y}" x2="${e.x}" y2="${Y0 + 3 + row * 13}" stroke="#5d6675" stroke-dasharray="3 4"/>` +
+        `<text x="${X0 - 6}" y="${e.y + 4}" font-size="11" font-weight="bold" text-anchor="end" fill="#1f2430">${priceAt(e.y)}</text>` +
+        `<text x="${e.x}" y="${Y0 + 14 + row * 13}" font-size="10" font-weight="bold" text-anchor="middle" fill="#1f2430">${money(gdpAt(e.x))}</text>` +
         `<circle cx="${e.x}" cy="${e.y}" r="5" fill="#1f2430"/>`;
     if (showOld && (Math.abs(e1.x - e2.x) > 1 || Math.abs(e1.y - e2.y) > 1)) {
-        s += guides(e1, "₁") + guides(e2, "₂");
+        s += guides(e1, 0) + guides(e2, 1);
     } else {
-        s += guides(e2, "₁");
+        s += guides(e2, 0);
     }
     // full employment label under LRAS
-    s += `<text x="${BASE_X + now.lras}" y="${Y0 + 30}" font-size="11" text-anchor="middle" fill="#2a9d5c">Y<tspan font-size="9" dy="3">f</tspan></text>`;
+    s += `<text x="${BASE_X + now.lras}" y="${Y0 + 44}" font-size="10" text-anchor="middle" fill="#2a9d5c">Y<tspan font-size="8" dy="3">f</tspan><tspan dy="-3"> = ${money(gdpAt(BASE_X + now.lras))}</tspan></text>`;
     svg.innerHTML = s;
 }
 
@@ -225,11 +238,7 @@ function loadScenario() {
 }
 
 function animateShift(sc) {
-    const amount = sc.dir === "right" ? SHIFT : -SHIFT;
-    const target = { ...base };
-    if (sc.curve === "AD") target.ad = amount;
-    if (sc.curve === "SRAS") target.sras = amount;
-    if (sc.curve === "LRAS") { target.lras = amount; target.sras = amount; }
+    const target = targetOf(sc);
     const t0 = performance.now(), dur = 900;
     function step(t) {
         const p = Math.min(1, (t - t0) / dur);
@@ -243,6 +252,26 @@ function animateShift(sc) {
         if (p < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
+}
+
+function targetOf(sc) {
+    const amount = sc.dir === "right" ? SHIFT : -SHIFT;
+    const t = { ...base };
+    if (sc.curve === "AD") t.ad = amount;
+    if (sc.curve === "SRAS") t.sras = amount;
+    if (sc.curve === "LRAS") { t.lras = amount; t.sras = amount; }
+    return t;
+}
+
+function numbers(sc) {
+    const t = targetOf(sc);
+    const e1 = equilibrium(base.ad, base.sras), e2 = equilibrium(t.ad, t.sras);
+    let txt = `Price level <strong>${priceAt(e1.y)} → ${priceAt(e2.y)}</strong>, real GDP <strong>${money(gdpAt(e1.x))} → ${money(gdpAt(e2.x))}</strong>.`;
+    if (sc.curve === "AD")
+        txt += ` AD shifted ${sc.dir} by $1 trillion, but real GDP changed by only $0.5 trillion, because the price level ${sc.dir === "right" ? "rose" : "fell"} too as the economy moved along SRAS.`;
+    if (sc.curve === "LRAS")
+        txt += ` Full-employment output moves from <strong>${money(gdpAt(BASE_X))} to ${money(gdpAt(BASE_X + t.lras))}</strong>.`;
+    return txt;
 }
 
 function outcome(sc) {
@@ -278,7 +307,10 @@ document.getElementById("check").addEventListener("click", () => {
     document.getElementById("score").textContent = `Score: ${right} / ${tried}`;
     fb.className = "feedback " + (ok ? "right" : "wrong");
     fb.innerHTML = (ok ? "<strong>Correct.</strong> " : `<strong>Not quite.</strong> The answer is <strong>${sc.curve} shifts ${sc.dir}</strong>. `)
-        + sc.why + "<br><br><strong>Result:</strong> " + outcome(sc);
+        + sc.why
+        + (sc.ex ? "<br><br><strong>Example with numbers:</strong> " + sc.ex : "")
+        + "<br><br><strong>Result:</strong> " + outcome(sc)
+        + "<br><strong>On the graph:</strong> " + numbers(sc);
     document.querySelectorAll("input[type=radio]").forEach(r => r.disabled = true);
     document.getElementById("check").disabled = true;
     animateShift(sc);
