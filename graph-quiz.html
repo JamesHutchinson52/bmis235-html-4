@@ -23,7 +23,13 @@
 
 <main>
 <h1>Macro Graph Quiz</h1>
-<p class="lead">One event, one graph. Pick what happens, then study the graph that explains it.</p>
+<p class="lead">One event at a time. Pick what happens, then study the explanation and the graph.</p>
+<p><label for="topicPick"><strong>Practice:</strong></label>
+<select id="topicPick">
+    <option value="all">All topics</option>
+    <option value="ch16">Chapter 16: Fiscal policy</option>
+    <option value="graphs">Graphs only</option>
+</select></p>
 
 <div class="panel" id="quiz">
     <span class="score" id="score">Score: 0 / 0</span>
@@ -56,6 +62,83 @@
 //   shift: "S" or "D", dir: 1 = right, -1 = left
 //   type "phillips": kind "move" (movement along SRPC) or "shift" (SRPC shifts)
 const questions = [
+    { topic: "Fiscal policy",
+      q: "The economy is in a recession. Which is an example of expansionary fiscal policy?",
+      options: ["The Fed buys government bonds", "Congress cuts taxes", "Congress cuts government spending", "Congress raises taxes"],
+      answer: 1,
+      why: "Fiscal policy is government spending and taxes, passed by Congress and the president. Lower taxes raise consumption (C), so AD shifts right. Buying bonds is monetary policy, not fiscal policy.",
+      graph: { type: "market", x: "Real GDP", y: "Price level", sym: "P", s: "SRAS", d: "AD", supply: "up", shift: "D", dir: 1 } },
+
+    { topic: "Fiscal policy",
+      q: "The economy is overheating and inflation is rising. What is the right fiscal policy, and what does it do to AD?",
+      options: ["Raise taxes or cut spending; AD shifts left", "Cut taxes or raise spending; AD shifts right", "Raise taxes; SRAS shifts left", "Cut spending; LRAS shifts left"],
+      answer: 0,
+      why: "Contractionary fiscal policy (lower G or higher taxes) shifts AD left, reducing the upward pressure on the price level.",
+      graph: { type: "market", x: "Real GDP", y: "Price level", sym: "P", s: "SRAS", d: "AD", supply: "up", shift: "D", dir: -1 } },
+
+    { topic: "Spending multiplier",
+      q: "The government spends $100 million on a bridge. The MPC is 0.75. What is the total increase in AD?",
+      options: ["$75 million", "$133 million", "$400 million", "$750 million"],
+      answer: 2,
+      why: "Multiplier = 1 ÷ (1 − MPC) = 1 ÷ 0.25 = 4. Total impact = 4 × $100 million = $400 million.",
+      graph: null },
+
+    { topic: "Spending multiplier",
+      q: "Country A spends $200 million and has an MPC of 0.8. Country B spends $200 million and has an MPC of 0.5. What is the total impact in each?",
+      options: ["A: $1 billion, B: $400 million", "A: $400 million, B: $1 billion", "A: $160 million, B: $100 million", "Both: $200 million"],
+      answer: 0,
+      why: "A's multiplier is 1 ÷ 0.2 = 5, so 5 × $200m = $1 billion. B's multiplier is 1 ÷ 0.5 = 2, so 2 × $200m = $400 million. A higher MPC means a larger multiplier.",
+      graph: null },
+
+    { topic: "Spending multiplier",
+      q: "A stimulus package is meant to boost AD as much as possible. Who should receive it?",
+      options: ["High-income households, because they have more to spend", "Low-income households, because they have a higher MPC", "It makes no difference who receives it", "Corporations, because they save the most"],
+      answer: 1,
+      why: "Lower-income people spend a bigger share of extra income (higher MPC), so the multiplier is larger and AD rises more.",
+      graph: null },
+
+    { topic: "Deficit and debt",
+      q: "In a recession, the government raises spending by $500 billion while tax revenue falls by $100 billion. How much does the budget deficit increase?",
+      options: ["$400 billion", "$500 billion", "$600 billion", "$100 billion"],
+      answer: 2,
+      why: "The government must borrow to cover both the extra spending and the lost tax revenue: $500 billion + $100 billion = $600 billion. That is more than the increase in spending alone.",
+      graph: null },
+
+    { topic: "Fiscal policy issues",
+      q: "Congress takes months to pass a stimulus bill. Which problem is this?",
+      options: ["Recognition lag", "Implementation lag", "Impact lag", "Crowding out"],
+      answer: 1,
+      why: "Implementation lag is the time it takes to pass fiscal policy as legislation. Recognition lag is the delay in seeing the problem in the data; impact lag is the time it takes for the policy to affect the economy.",
+      graph: null },
+
+    { topic: "Fiscal policy issues",
+      q: "During a recession, tax revenue falls and unemployment payments rise without Congress passing anything. What is this called?",
+      options: ["Crowding out", "Supply-side fiscal policy", "Automatic stabilizers", "Contractionary fiscal policy"],
+      answer: 2,
+      why: "Automatic stabilizers, such as progressive income taxes and unemployment compensation, act as countercyclical policy on their own, which avoids time lags.",
+      graph: null },
+
+    { topic: "Fiscal policy issues",
+      q: "The government borrows $100 million to raise spending. Interest rates rise and private investment falls by the same amount. What happened?",
+      options: ["A savings adjustment", "Complete crowding out: no effect on the economy overall", "The multiplier effect", "An automatic stabilizer"],
+      answer: 1,
+      why: "Government borrowing raises demand for loanable funds and the interest rate. Higher rates cut private spending and investment. If the drop matches the government spending, it is complete crowding out and AD doesn't increase.",
+      graph: { type: "market", x: "Quantity of loanable funds", y: "Real interest rate", sym: "r", s: "S", d: "D", supply: "up", shift: "D", dir: 1 } },
+
+    { topic: "Fiscal policy issues",
+      q: "After a tax cut, people expect higher taxes later to pay off the deficit, so they save more today. What does this do?",
+      options: ["It makes the tax cut more effective", "It reduces consumption and weakens the tax cut's effect on AD", "It shifts LRAS right", "It has no effect"],
+      answer: 1,
+      why: "This is a savings adjustment. People save to pay future taxes, so consumption rises less and the policy's effect on AD is mitigated.",
+      graph: null },
+
+    { topic: "Supply-side policy",
+      q: "The government gives R&D tax credits to firms. Which curve is this mainly aimed at?",
+      options: ["AD shifts right", "LRAS shifts right", "SRAS shifts left", "AD shifts left"],
+      answer: 1,
+      why: "Supply-side fiscal policy aims to increase LRAS. R&D tax credits improve technology, which raises the economy's long-run productive capacity.",
+      graph: null },
+
     { topic: "Money market",
       q: "The Fed buys government bonds on the open market. What happens to the nominal interest rate?",
       options: ["It rises", "It falls", "It stays the same", "Money demand shifts right"],
@@ -81,7 +164,7 @@ const questions = [
       q: "The government runs a larger budget deficit and borrows to cover it. What happens to the real interest rate?",
       options: ["It falls", "It rises", "It stays the same", "It falls, then rises"],
       answer: 1,
-      why: "Government borrowing increases the demand for loanable funds, so demand shifts right and the real interest rate rises. Higher rates can reduce private investment (crowding out). Some textbooks draw this as the supply of loanable funds shifting left instead; either way, the real interest rate rises. Check which version your class uses.",
+      why: "When the government borrows, it is a demander of loanable funds. Demand for loanable funds shifts right and the real interest rate rises. The higher rate lowers private investment: this is crowding out.",
       graph: { type: "market", x: "Quantity of loanable funds", y: "Real interest rate", sym: "r", s: "S", d: "D", supply: "up", shift: "D", dir: 1 } },
 
     { topic: "Loanable funds",
@@ -237,6 +320,8 @@ function drawPhillips(g, revealed) {
 }
 
 function drawGraph(g, revealed) {
+    svg.style.display = g ? "" : "none";
+    if (!g) return;
     if (g.type === "phillips") drawPhillips(g, revealed); else drawMarket(g, revealed);
 }
 
@@ -252,7 +337,12 @@ function shuffle(a) {
 }
 
 function start() {
-    order = shuffle([...questions.keys()]);
+    const pick = document.getElementById("topicPick").value;
+    const ch16 = ["Fiscal policy", "Spending multiplier", "Deficit and debt", "Fiscal policy issues", "Supply-side policy"];
+    let keys = [...questions.keys()];
+    if (pick === "ch16") keys = keys.filter(k => ch16.includes(questions[k].topic));
+    if (pick === "graphs") keys = keys.filter(k => questions[k].graph);
+    order = shuffle(keys);
     idx = 0; right = 0; missed = [];
     document.getElementById("quiz").style.display = "";
     document.getElementById("done").style.display = "none";
@@ -316,6 +406,7 @@ document.getElementById("next").addEventListener("click", () => {
 });
 
 document.getElementById("restart").addEventListener("click", start);
+document.getElementById("topicPick").addEventListener("change", start);
 start();
 </script>
 </body>
