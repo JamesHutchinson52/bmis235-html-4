@@ -4,7 +4,7 @@
 **GU username:** jhutchinson
 **Path:** Path 2 · Full build
 
-Live site (Cloudflare): `[paste your Cloudflare URL here]`
+Live site (Cloudflare): https://bmis235-html-4-ep9.pages.dev/
 
 Instructions: https://gu-27.github.io/html-module/html-4.html
 
