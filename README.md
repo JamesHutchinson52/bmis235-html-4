@@ -10,7 +10,7 @@ Instructions: https://gu-27.github.io/html-module/html-4.html
 
 ## The problem
 
-- **The problem:** Macroeconomic graphs.
+- **The problem:** Macroeconomic graphs and any questions that go along with them, in Chapters 15–16 (my final).
 - **How I know it's real:** I have gotten low C's on all my tests.
 - **What "fixed" looks like:** Getting an A on my final.
 
